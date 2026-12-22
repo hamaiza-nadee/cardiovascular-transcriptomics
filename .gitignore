@@ -1,0 +1,16 @@
+# Exclude research data
+data/
+
+# Exclude temporary R files
+.Rhistory
+.RData
+.Ruserdata
+
+# Exclude operating-system files
+.DS_Store
+Thumbs.db
+
+.Rproj.user/
+.RDataTmp*
+/limma.R
+
