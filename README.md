@@ -24,6 +24,27 @@ Do peripheral blood transcriptomic profiles differ between patients who experien
 
 The analysis used the processed expression matrix and corresponding GEO metadata.
 
+## Reproducing the analysis
+
+### 1. Set up the R environment
+
+The analysis was performed in R 4.4.2. Install the required packages:
+
+```r
+install.packages(c("ggplot2", "ggrepel", "dplyr"))
+
+if (!requireNamespace("BiocManager", quietly = TRUE)) {
+  install.packages("BiocManager")
+}
+
+BiocManager::install(c(
+  "GEOquery",
+  "Biobase",
+  "limma",
+  "AnnotationDbi",
+  "hgu133plus2.db"
+))
+
 ## Analysis workflow
 
 1. **Data preparation:** Retrieved the processed expression matrix and metadata, selected AMI samples, and checked sample alignment and missing values.
