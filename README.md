@@ -44,6 +44,35 @@ BiocManager::install(c(
   "AnnotationDbi",
   "hgu133plus2.db"
 ))
+```
+
+### 2. Retrieve the GEO dataset
+
+```r
+dir.create("data", showWarnings = FALSE)
+
+library(GEOquery)
+
+gse <- getGEO("GSE48060", GSEMatrix = TRUE)
+eset <- gse[[1]]
+
+saveRDS(eset, "data/GSE48060_eset.rds")
+```
+
+### 3. Run the analysis scripts
+
+Run these scripts in order from the repository root:
+
+```r
+source("scripts/01_data_preparation.R")
+source("scripts/02_differential_expression.R")
+source("scripts/03_probe_annotation.R")
+source("scripts/04_visualisation.R")
+```
+
+The scripts generate analysis-ready objects, result tables, and visualisations in the `results/` directory.
+
+The raw input and intermediate RDS files are excluded from this public repository and must be generated locally.
 
 ## Analysis workflow
 
